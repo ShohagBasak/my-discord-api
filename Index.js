@@ -63,6 +63,6 @@ app.get('/api/status/:id', (req, res) => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
-app.listen(process.env.PORT || 5000, () => {
+app.listen(port, "0.0.0.0", () => {
     console.log(`🚀 API Server running on port ${process.env.PORT || 5000}`);
 });
