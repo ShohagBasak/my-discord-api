@@ -30,7 +30,7 @@ const savePresence = (presence) => {
     };
 };
 
-client.on('clientReady', async () => {
+client.once('ready', async () => {
     console.log(`✅ Bot is online: ${client.user.tag}`);
     
     // বট চালু হওয়ার সময় সার্ভারের সবার বর্তমান স্ট্যাটাস একবার নিয়ে নেওয়া
@@ -63,6 +63,8 @@ app.get('/api/status/:id', (req, res) => {
 });
 
 client.login(process.env.DISCORD_TOKEN);
-app.listen(process.env.PORT || 5000, () => {
-    console.log(`🚀 API Server running on port ${process.env.PORT || 5000}`);
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`🚀 API Server running on port ${PORT}`);
 });
